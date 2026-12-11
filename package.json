@@ -1,0 +1,28 @@
+{
+  "name": "caesar-signaling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy",
+    "check:build": "wrangler deploy --dry-run",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "cloudflare": {
+    "bindings": {
+      "HOST_TOKEN": {
+        "description": "被控端注册密钥：请生成独立的强随机密钥，例如 openssl rand -hex 32。"
+      },
+      "VIEWER_PASSWORD": {
+        "description": "控制端访问口令：另设一个强口令，不要复用被控端密钥或 Windows 登录密码。"
+      }
+    }
+  }
+}

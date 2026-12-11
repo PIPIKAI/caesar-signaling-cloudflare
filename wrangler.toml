@@ -1,0 +1,18 @@
+name = "caesar-signaling"
+main = "src/index.js"
+compatibility_date = "2025-05-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+HOST_STUN_URLS = "stun.cloudflare.com:3478"
+BROWSER_STUN_URLS = "stun.cloudflare.com:3478"
+FORCE_RELAY = "0"
+
+[[durable_objects.bindings]]
+name = "WEBPLAY_HUB"
+class_name = "WebPlayHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["WebPlayHub"]
