@@ -13,7 +13,7 @@
     "wrangler": "4.173.1"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.19.0"
   },
   "cloudflare": {
     "bindings": {
@@ -24,5 +24,6 @@
         "description": "控制端访问口令：另设一个强口令，不要复用被控端密钥或 Windows 登录密码。"
       }
     }
-  }
+  },
+  "license": "MIT"
 }
