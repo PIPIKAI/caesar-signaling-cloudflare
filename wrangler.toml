@@ -5,8 +5,9 @@ workers_dev = true
 preview_urls = false
 
 [vars]
-HOST_STUN_URLS = "stun.cloudflare.com:3478"
-BROWSER_STUN_URLS = "stun.cloudflare.com:3478"
+HOST_STUN_URLS = "stun.chat.bilibili.com:3478,stun.miwifi.com:3478,stun.cloudflare.com:3478"
+# Older native clients skip Cloudflare STUN; keep compatible alternatives.
+BROWSER_STUN_URLS = "stun.chat.bilibili.com:3478,stun.miwifi.com:3478,stun.cloudflare.com:3478"
 FORCE_RELAY = "0"
 
 [[durable_objects.bindings]]

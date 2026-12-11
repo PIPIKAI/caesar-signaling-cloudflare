@@ -49,7 +49,7 @@ npx wrangler secret put VIEWER_PASSWORD
 
 ## 能看到设备，但连不上画面？
 
-先确认两端地址和口令填对了。如果已经能看到设备，但换到某些网络就是连不上，可能是两端无法直连。这时才需要 **TURN 中继**帮忙转发；部署这个 Worker 不会自动开通 TURN。可以另开 Cloudflare Realtime TURN，把 `CF_TURN_TOKEN_ID` 和 `CF_TURN_API_TOKEN` 作为 Secret 加到同一个 Worker。开通前先看用量和计费。
+先确认两端地址和口令填对了。如果你之前部署的是旧模板，而且 Windows 日志里显示 stuns=0 turns=0，把你部署用的仓库同步到这个新版，然后重新部署 Worker。已有的两个 Secret 不用换。如果已经能看到设备，但换到某些网络就是连不上，可能是两端无法直连。这时才需要 **TURN 中继**帮忙转发；部署这个 Worker 不会自动开通 TURN。可以另开 Cloudflare Realtime TURN，把 `CF_TURN_TOKEN_ID` 和 `CF_TURN_API_TOKEN` 作为 Secret 加到同一个 Worker。开通前先看用量和计费。
 
 本地检查可以运行 `npm test` 和 `npm run check:build`，两条都不会上传 Worker。
 

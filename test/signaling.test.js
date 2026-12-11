@@ -113,6 +113,19 @@ test("a configured Worker exposes its address and authenticates viewers and host
   viewerWs.send(JSON.stringify({ type: "auth", password: viewerPassword }));
   const [, list] = await Promise.all([auth, devices]);
   assert.ok(list.hosts.some(host => host.host_id === "testhost"));
+  const welcome = nextMessage(viewerWs, msg => msg.type === "welcome");
+  const join = nextMessage(hostWs, msg => msg.type === "viewer_join");
+  viewerWs.send(JSON.stringify({ type: "attach_host", host_id: "testhost" }));
+  const [viewConfig, hostConfig] = await Promise.all([welcome, join]);
+  const compatible = ["stun.chat.bilibili.com:3478", "stun.miwifi.com:3478"];
+  // Existing Windows builds ignore stun:*.cloudflare.com.
+  const nativeStun = viewConfig.ice_servers.map(server => server.urls)
+    .filter(url => typeof url === "string" && url.startsWith("stun:") && !url.includes("cloudflare.com"));
+  for (const endpoint of compatible) {
+    assert.ok(nativeStun.includes("stun:" + endpoint), "Windows viewer must receive compatible STUN");
+    assert.ok(hostConfig.stun_urls.split(",").includes(endpoint), "Windows host must receive compatible STUN");
+  }
+  assert.equal(viewConfig.force_relay, false);
   viewerWs.close();
   hostWs.close();
 });
